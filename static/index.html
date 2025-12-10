@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Workflow Orchestration</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L44 14V34L24 44L4 34V14L24 4Z" fill="url(#gradient1)"/>
+                                <defs>
+                                    <linearGradient id="gradient1" x1="4" y1="4" x2="44" y2="44">
+                                        <stop offset="0%" stop-color="#667eea"/>
+                                        <stop offset="100%" stop-color="#764ba2"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h1>Clinical Workflow Orchestration</h1>
+                    </div>
+                    <p class="subtitle">Streamlining clinical operations across 50+ sites</p>
+                </div>
+                
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div id="login-error" class="error-message" style="display: none;"></div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Sign In</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Demo credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-screen" class="screen">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <path d="M24 4L44 14V34L24 44L4 34V14L24 4Z" fill="url(#gradient2)"/>
+                        <defs>
+                            <linearGradient id="gradient2" x1="4" y1="4" x2="44" y2="44">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="app-name">CWO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-view="workflows">
+                    <span class="nav-icon">🔄</span>
+                    <span class="nav-text">Workflows</span>
+                </li>
+                <li class="nav-item" data-view="tasks">
+                    <span class="nav-icon">✓</span>
+                    <span class="nav-text">Tasks</span>
+                </li>
+                <li class="nav-item" data-view="sites">
+                    <span class="nav-icon">🏥</span>
+                    <span class="nav-text">Sites</span>
+                </li>
+                <li class="nav-item" data-view="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Analytics</span>
+                </li>
+                <li class="nav-item" data-view="bottlenecks">
+                    <span class="nav-icon">⚠️</span>
+                    <span class="nav-text">Bottlenecks</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Admin User</div>
+                        <div class="user-role" id="user-role">Administrator</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <h2>Dashboard</h2>
+                    <p class="view-subtitle">Real-time workflow orchestration overview</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🔄</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Active Workflows</div>
+                            <div class="metric-value" id="metric-active-workflows">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📋</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Pending Tasks</div>
+                            <div class="metric-value" id="metric-pending-tasks">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">⚠️</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Overdue Tasks</div>
+                            <div class="metric-value" id="metric-overdue-tasks">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">✓</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Completed This Week</div>
+                            <div class="metric-value" id="metric-completed-week">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card highlight">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">⚡</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Time Saved This Week</div>
+                            <div class="metric-value" id="metric-time-saved">0h</div>
+                            <div class="metric-sublabel">40% manual effort reduction</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card highlight">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">🤖</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Auto-Assignment Rate</div>
+                            <div class="metric-value" id="metric-auto-assign">0%</div>
+                            <div class="metric-sublabel">Intelligent task routing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Workflows</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="recent-workflows" class="list-container">
+                                <div class="loading">Loading workflows...</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>My Tasks</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="my-tasks" class="list-container">
+                                <div class="loading">Loading tasks...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflows View -->
+            <div id="workflows-view" class="view">
+                <div class="view-header">
+                    <h2>Workflows</h2>
+                    <p class="view-subtitle">Manage clinical workflow processes</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div id="workflows-list" class="table-container">
+                            <div class="loading">Loading workflows...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks View -->
+            <div id="tasks-view" class="view">
+                <div class="view-header">
+                    <h2>Tasks</h2>
+                    <p class="view-subtitle">View and manage all tasks</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div id="tasks-list" class="table-container">
+                            <div class="loading">Loading tasks...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sites View -->
+            <div id="sites-view" class="view">
+                <div class="view-header">
+                    <h2>Clinical Sites</h2>
+                    <p class="view-subtitle">Manage 50+ clinical sites</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div id="sites-list" class="table-container">
+                            <div class="loading">Loading sites...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analytics-view" class="view">
+                <div class="view-header">
+                    <h2>Analytics & Metrics</h2>
+                    <p class="view-subtitle">Operational impact and performance metrics</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Automation Impact</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="automation-impact" class="analytics-content">
+                                <div class="loading">Loading analytics...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottlenecks View -->
+            <div id="bottlenecks-view" class="view">
+                <div class="view-header">
+                    <h2>Bottleneck Detection</h2>
+                    <p class="view-subtitle">Identify and resolve workflow bottlenecks</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div id="bottlenecks-list" class="list-container">
+                            <div class="loading">Loading bottlenecks...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
